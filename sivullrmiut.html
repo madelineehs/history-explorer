@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sivullrmiut — People of the Sea Ice</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Small page-specific styles to keep things readable and accessible */
+    .video-scroll {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .video-scroll iframe {
+      flex: 0 0 280px;
+      height: 160px;
+      border: 0;
+      border-radius: 6px;
+    }
+    .timeline { list-style: none; padding: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .timeline button { background:#006b7a; color:#fff; border:0; padding:0.6rem 0.8rem; border-radius:6px; cursor:pointer; }
+    .timeline button:focus { outline:3px solid #ffdd57; }
+    #timeline-detail { margin-top:1rem; padding:0.8rem; border-radius:6px; background:#f3fbfc; }
+    fieldset { margin-bottom:1rem; border:1px solid #ccc; padding:0.6rem; border-radius:6px; }
+    legend { font-weight:600; }
+    .quiz-feedback { margin-top:0.25rem; font-weight:600; }
+    .correct { color: green; }
+    .wrong { color: #c02; }
+    .controls { display:flex; gap:0.5rem; margin-top:0.5rem; }
+    button.primary { background:#0b6; color:#032; border:0; padding:0.5rem 0.8rem; border-radius:6px; cursor:pointer; }
+    button.secondary { background:#eee; color:#333; border:0; padding:0.5rem 0.8rem; border-radius:6px; cursor:pointer; }
+    button:focus { outline:3px solid #ffdd57; }
+    /* Ensure visible focus for keyboard users */
+    a:focus, input:focus, select:focus, textarea:focus { outline:3px solid #ffdd57; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sivullirmiut — People of the Sea Ice</h1>
+    <p>Learn about the Sivullirmiut in simple words. Watch short videos, read a timeline, and try a short quiz.</p>
+    <p><a href="index.html">Back to home</a></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="videos-heading">
+      <h2 id="videos-heading">Short videos about life on the sea ice</h2>
+      <p>Scroll to see short videos. Use the keyboard or your finger to move the list.</p>
+      <div class="video-scroll" role="list" aria-label="Short videos">
+        <iframe role="listitem" title="Video 1 - Hunting and boats" src="https://www.youtube.com/embed/bLRrm3mecZ8" allowfullscreen loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+        <iframe role="listitem" title="Video 2 - Community and stories" src="https://www.youtube.com/embed/gWJamIgmcgo" allowfullscreen loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+        <iframe role="listitem" title="Video 3 - Life on the ice" src="https://www.youtube.com/embed/4vNK9FP5Qhs" allowfullscreen loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+      </div>
+    </section>
+
+    <section aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">A short timeline</h2>
+      <p>This timeline has a few important moments. Click each button to learn more.</p>
+      <ul class="timeline" role="list">
+        <li><button type="button" data-detail="People traveled by foot, boat, and sled to find food and shelter. Families lived near the sea ice where seals and fish were found." aria-controls="timeline-detail">Choosing a home</button></li>
+        <li><button type="button" data-detail="Hunters used small boats called kayaks and bigger boats called umiaks. They hunted seals, fish, and other animals for food and warm clothing." aria-controls="timeline-detail">Hunting and boats</button></li>
+        <li><button type="button" data-detail="Families lived together and shared stories and songs. Elders taught children how to stay safe on the ice and how to repair clothes and tools." aria-controls="timeline-detail">Sharing stories</button></li>
+        <li><button type="button" data-detail="People used the land and sea carefully. Today many people work to protect their homes, language, and way of life." aria-controls="timeline-detail">Care for the land</button></li>
+      </ul>
+      <div id="timeline-detail" role="region" aria-live="polite">Click a timeline button to read the detail here.</div>
+    </section>
+
+    <section aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Self-check quiz</h2>
+      <p>This quiz has five questions. Pick the best answer and press "Check answers." You will see which ones are right.</p>
+
+      <form id="quiz" aria-describedby="quiz-instructions">
+        <div id="quiz-instructions" hidden>Choose one answer for each question and then press the Check answers button.</div>
+
+        <fieldset>
+          <legend>1. Where did the Sivullirmiut live?</legend>
+          <label><input type="radio" name="q1" value="a" data-correct="false"> In big cities far from the sea</label><br>
+          <label><input type="radio" name="q1" value="b" data-correct="true"> Near the sea and ice where they could hunt</label><br>
+          <label><input type="radio" name="q1" value="c" data-correct="false"> In rainforests</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. What is a kayak used for?</legend>
+          <label><input type="radio" name="q2" value="a" data-correct="true"> Hunting and traveling on water</label><br>
+          <label><input type="radio" name="q2" value="b" data-correct="false"> Growing crops
+</label><br>
+          <label><input type="radio" name="q2" value="c" data-correct="false"> Building houses</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Who shares stories and teaches children?</legend>
+          <label><input type="radio" name="q3" value="a" data-correct="true"> Elders and family</label><br>
+          <label><input type="radio" name="q3" value="b" data-correct="false"> Only strangers</label><br>
+          <label><input type="radio" name="q3" value="c" data-correct="false"> Only animals</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Why is caring for the land and sea important?</legend>
+          <label><input type="radio" name="q4" value="a" data-correct="true"> Because people and animals need a healthy home</label><br>
+          <label><input type="radio" name="q4" value="b" data-correct="false"> So there are more toys
+</label><br>
+          <label><input type="radio" name="q4" value="c" data-correct="false"> So no one has to work</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. What can you learn from watching short family stories?</legend>
+          <label><input type="radio" name="q5" value="a" data-correct="true"> How people live and share knowledge</label><br>
+          <label><input type="radio" name="q5" value="b" data-correct="false"> How to make a car
+</label><br>
+          <label><input type="radio" name="q5" value="c" data-correct="false"> How to plant bananas</label>
+          <div class="quiz-feedback" aria-live="polite"></div>
+        </fieldset>
+
+        <div class="controls">
+          <button type="button" class="primary" id="check">Check answers</button>
+          <button type="button" class="secondary" id="reset">Reset answers</button>
+          <div id="score" aria-live="polite" style="align-self:center;font-weight:700"></div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>For class use. No tracking. Content for Grade 3–4 learners.</p>
+  </footer>
+
+  <script>
+    // Timeline interaction
+    (function(){
+      const buttons = document.querySelectorAll('.timeline button');
+      const detail = document.getElementById('timeline-detail');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          detail.textContent = btn.getAttribute('data-detail');
+        });
+        btn.addEventListener('keydown', (e) => {
+          // Allow Enter or Space to activate for better keyboard support
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+    })();
+
+    // Quiz logic
+    (function(){
+      const form = document.getElementById('quiz');
+      const checkBtn = document.getElementById('check');
+      const resetBtn = document.getElementById('reset');
+      const scoreDiv = document.getElementById('score');
+
+      function checkAnswers(){
+        const fieldsets = Array.from(form.querySelectorAll('fieldset'));
+        let total = fieldsets.length;
+        let correct = 0;
+        fieldsets.forEach((fs, index) => {
+          const choices = fs.querySelectorAll('input[type="radio"]');
+          const feedback = fs.querySelector('.quiz-feedback');
+          let selected = Array.from(choices).find(r => r.checked);
+          if (!selected){
+            feedback.textContent = 'Please pick an answer.';
+            feedback.className = 'quiz-feedback wrong';
+            return;
+          }
+          if (selected.dataset.correct === 'true'){
+            feedback.textContent = 'Good job — that is correct.';
+            feedback.className = 'quiz-feedback correct';
+            correct += 1;
+          } else {
+            feedback.textContent = 'That one is not quite right. Try reading the timeline or watching the videos again.';
+            feedback.className = 'quiz-feedback wrong';
+          }
+        });
+        scoreDiv.textContent = `You got ${correct} out of ${total} correct.`;
+      }
+
+      function resetAnswers(){
+        const inputs = form.querySelectorAll('input[type="radio"]');
+        inputs.forEach(i => i.checked = false);
+        const feedbacks = form.querySelectorAll('.quiz-feedback');
+        feedbacks.forEach(f => { f.textContent = ''; f.className = 'quiz-feedback'; });
+        scoreDiv.textContent = '';
+      }
+
+      checkBtn.addEventListener('click', checkAnswers);
+      resetBtn.addEventListener('click', resetAnswers);
+    })();
+  </script>
+</body>
+</html>
